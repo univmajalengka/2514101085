@@ -20,13 +20,24 @@ Landing page statis **single-file HTML** untuk promosi objek wisata di Pangaleng
     │   └── index.html   ← Semua CSS + JS inline (1 file saja)
     ├── Tugas 2/
     │   └── hitung_diskon.php   ← Program PHP hitung diskon
-    └── Tugas 3/
-        ├── index.php                  ← Daftar calon siswa
-        ├── form-daftar.php            ← Form pendaftaran
-        ├── proses-pendaftaran-2.php   ← Proses simpan data
-        ├── koneksi.php                ← Koneksi database
-        ├── calon_siswa.sql            ← Skema database
-        └── LAPORAN_ERROR.pdf          ← Laporan perbaikan error
+    ├── Tugas 3/
+    │   ├── index.php                  ← Daftar calon siswa
+    │   ├── form-daftar.php            ← Form pendaftaran
+    │   ├── proses-pendaftaran-2.php   ← Proses simpan data
+    │   ├── koneksi.php                ← Koneksi database
+    │   ├── calon_siswa.sql            ← Skema database
+    │   └── LAPORAN_ERROR.pdf          ← Laporan perbaikan error
+    └── Tugas_Akhir_Capstone/
+        ├── index.php                  ← Beranda: paket wisata + video promosi
+        ├── pemesanan.php              ← Form pemesanan (tambah/edit)
+        ├── proses_pemesanan.php       ← Proses simpan/edit pesanan
+        ├── daftar_pesanan.php         ← Tabel daftar pesanan
+        ├── hapus_pesanan.php          ← Proses hapus pesanan
+        ├── koneksi.php                ← Koneksi database + tarif layanan
+        ├── fungsi.php                 ← Fungsi bantuan (rupiah, hitung, dll.)
+        ├── database.sql               ← Skema database wisata_pangalengan
+        ├── partials/                  ← Header (CSS, banner, navbar) & footer
+        └── assets/img/                ← Gambar paket wisata & banner
 ```
 
 ## ✨ Fitur (Tugas 1 - Landing Page)
@@ -90,6 +101,30 @@ Aplikasi pendaftaran calon siswa baru (studi kasus SMK Coding) dengan PHP dan My
 2. Import `PABW/Tugas 3/calon_siswa.sql` ke phpMyAdmin (database: `pendaftaran_siswa`)
 3. Sesuaikan user/password database di `PABW/Tugas 3/koneksi.php` jika perlu
 4. Buka `PABW/Tugas 3/index.php` lewat `http://localhost/...`
+
+## 🏆 Tugas Akhir Capstone - Aplikasi Pemesanan Paket Wisata (PHP + MySQL)
+
+Aplikasi web pemesanan paket wisata **Wisata Pangalengan** di folder `PABW/Tugas_Akhir_Capstone/`:
+
+- **Beranda (`index.php`)** - Banner, menu navigasi (Beranda, Daftar Paket Wisata, Modifikasi Pesanan), grid paket wisata dari database, dan sidebar 2 video promosi YouTube.
+- **Form Pemesanan (`pemesanan.php`)** - Input Nama Pemesan, Nomor HP/Telp, Tanggal Pesan, Waktu Pelaksanaan (hari), checkbox layanan Penginapan (Rp 1.000.000) / Transportasi (Rp 1.200.000) / Servis-Makanan (Rp 500.000), Jumlah Peserta, Harga Paket Perjalanan & Jumlah Tagihan (otomatis, readonly), tombol Simpan, Hitung, Reset. Mendukung mode edit via `?id=`.
+- **Proses (`proses_pemesanan.php`)** - Validasi server, hitung ulang harga & total, `INSERT`/`UPDATE` dengan prepared statement.
+- **Daftar Pesanan (`daftar_pesanan.php`)** - Tabel Nama, Phone, Jumlah Peserta, Jumlah Hari, Akomodasi, Transportasi, Service/Makanan, Harga Paket, Total Tagihan, Aksi (Edit / Hapus dengan konfirmasi).
+- **Hapus (`hapus_pesanan.php`)** - Hapus pesanan via `POST` dengan prepared statement.
+
+**Aturan hitung:**
+- `Harga Paket Perjalanan` = total layanan yang dipilih
+- `Jumlah Tagihan` = `Jumlah Hari × Jumlah Peserta × Harga Paket Perjalanan`
+
+**Database:** `wisata_pangalengan` (tabel `paket_wisata`, `video_promosi`, `pemesanan`) - skema & data awal ada di `PABW/Tugas_Akhir_Capstone/database.sql`.
+
+### Cara Menjalankan
+
+1. Jalankan Apache + MySQL (Laragon)
+2. Import `PABW/Tugas_Akhir_Capstone/database.sql` (lewat HeidiSQL/phpMyAdmin, atau `mysql -u root < database.sql`)
+3. Sesuaikan user/password database di `PABW/Tugas_Akhir_Capstone/koneksi.php` jika perlu (default Laragon: root, tanpa password)
+4. Letakkan folder di `C:\laragon\www\` atau buat junction, lalu buka `http://localhost/tugas_akhir_capstone/`
+5. Dokumentasi lengkap: lihat [`PABW/Tugas_Akhir_Capstone/README.md`](PABW/Tugas_Akhir_Capstone/README.md)
 
 ## 📄 Lisensi
 
